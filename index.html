@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BHEY Official Hub — AI, Mini Game & Web Studio</title>
+  <meta name="description" content="Semua proyek resmi BHEY: Bot Telegram AI, Aplikasi Gambar & Stiker GIF Gratis, Mini Game HTML5, dan Jasa Website UMKM." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --card-hover: #1a2338;
+      --border: #26324d;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --cyan: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b223d 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 34px 16px 46px;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    /* Profil Atas */
+    .profile { text-align: center; margin-bottom: 26px; }
+    .avatar {
+      width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 12px;
+      border: 2px solid var(--gold); overflow: hidden; background: var(--card);
+      display: grid; place-items: center; font-size: 38px;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.2);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.4px; }
+    .profile h1 span { color: var(--gold-light); }
+    .profile p { font-size: 0.88rem; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    /* Judul Seksi */
+    .sec-label {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px;
+      color: var(--cyan); text-transform: uppercase; margin: 20px 0 10px 4px;
+    }
+
+    /* Tombol Link Proyek */
+    .link-list { display: flex; flex-direction: column; gap: 11px; }
+    .link-card {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px 16px; text-decoration: none; color: inherit;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .link-card:hover {
+      transform: translateY(-2px); background: var(--card-hover); border-color: var(--gold);
+    }
+    .link-card.featured {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.08));
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .ico {
+      width: 42px; height: 42px; border-radius: 12px; flex: none;
+      background: rgba(255,255,255,0.06); display: grid; place-items: center; font-size: 21px;
+    }
+    .info { flex: 1; min-width: 0; }
+    .info strong { display: block; font-size: 0.96rem; margin-bottom: 2px; }
+    .info span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .arrow { color: var(--gold-light); font-weight: 800; font-size: 1.1rem; }
+
+    /* Grid Sosmed */
+    .soc-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px;
+    }
+    .soc-btn {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; text-decoration: none; color: var(--text);
+      font-size: 0.85rem; font-weight: 700; transition: 0.2s;
+    }
+    .soc-btn:hover { border-color: var(--cyan); background: var(--card-hover); }
+
+    footer {
+      text-align: center; margin-top: 30px; font-size: 0.76rem; color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="profile">
+      <div class="avatar">
+        <img src="https://vitvicstudio-creator.github.io/bhey-ai-demo/bhey-ai-splash.jpeg"
+             alt="BHEY Logo"
+             onerror="this.style.display='none'; this.parentElement.textContent='🐝';" />
+      </div>
+      <h1><span>BHEY</span> Official Hub</h1>
+      <p>Semua Aplikasi AI Gratis, Mini Game & Layanan Web Studio dalam 1 Pintu</p>
+    </div>
+
+    <div class="sec-label">🚀 Proyek & Aplikasi BHEY</div>
+    <div class="link-list" id="proyekList"></div>
+
+    <div id="sosmedSection" style="display:none;">
+      <div class="sec-label">📱 Ikuti Sosmed Promo Kami</div>
+      <div class="soc-grid" id="sosmedGrid"></div>
+    </div>
+
+    <footer>© 2026 BHEY Studio • Cepat, Ringan & Tanpa Login</footer>
+  </div>
+
+  <script>
+    // 1. DAFTAR PROYEK BHEY (Bebas tambah/ubah di sini kapan saja)
+    const PROYEK_BHEY = [
+      {
+        ikon: "✈️",
+        judul: "Bot Telegram @BotNoSay_bot",
+        ket: "Asisten AI 24/7, Info Live, BHEY-AI & Mini Game",
+        url: "https://t.me/BotNoSay_bot",
+        featured: true
+      },
+      {
+        ikon: "🎨",
+        judul: "BHEY-AI v2.0 (Tanpa Login)",
+        ket: "Buat Gambar AI HD, Chat AI & Stiker GIF Meme",
+        url: "https://vitvicstudio-creator.github.io/bhey-ai-demo/"
+      },
+      {
+        ikon: "⚡",
+        judul: "BHEY Tap Arena (Mini Game)",
+        ket: "Adu cepat jari 15 detik lawan Boss SayNo & Duel 1 HP",
+        url: "https://vitvicstudio-creator.github.io/bhey-tap-arena/"
+      },
+      {
+        ikon: "💼",
+        judul: "BHEY Web Studio (Jasa Web & Bot)",
+        ket: "Bikin Website UMKM & Bot AI tanpa biaya server bulanan",
+        url: "https://vitvicstudio-creator.github.io/bhey-web-studio/"
+      }
+    ];
+
+    // 2. DAFTAR SOSMED PROMO (Isi link akunmu di dalam tanda kutip "". Yang kosong otomatis disembunyikan!)
+    const SOSMED_PROMO = [
+      { ikon: "🎵", nama: "TikTok", url: "" },
+      { ikon: "📸", nama: "Instagram", url: "" },
+      { ikon: "📘", nama: "Facebook", url: "" },
+      { ikon: "▶️", nama: "YouTube", url: "" },
+      { ikon: "🍿", nama: "SnackVideo", url: "" }
+    ];
+
+    // Render Proyek
+    const proyekEl = document.getElementById("proyekList");
+    proyekEl.innerHTML = PROYEK_BHEY.map(item => `
+      <a class="link-card ${item.featured ? "featured" : ""}" href="${item.url}" target="_blank" rel="noopener">
+        <div class="ico">${item.ikon}</div>
+        <div class="info">
+          <strong>${item.judul}</strong>
+          <span>${item.ket}</span>
+        </div>
+        <div class="arrow">↗</div>
+      </a>
+    `).join("");
+
+    // Render Sosmed yang sudah diisi URL-nya
+    const sosmedAktif = SOSMED_PROMO.filter(s => s.url && s.url.trim() !== "");
+    if (sosmedAktif.length > 0) {
+      document.getElementById("sosmedSection").style.display = "block";
+      document.getElementById("sosmedGrid").innerHTML = sosmedAktif.map(s => `
+        <a class="soc-btn" href="${s.url}" target="_blank" rel="noopener">
+          <span>${s.ikon}</span><span>${s.nama}</span>
+        </a>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
