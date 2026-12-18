@@ -23,7 +23,7 @@
       background: radial-gradient(circle at top, #1b223d 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 34px 16px 46px;
+      padding: 34px 16px 86px;
     }
     .wrap { max-width: 480px; margin: 0 auto; }
 
@@ -122,9 +122,15 @@
       },
       {
         ikon: "🎨",
-        judul: "BHEY-AI v2.0 (Tanpa Login)",
-        ket: "Buat Gambar AI HD, Chat AI & Stiker GIF Meme",
+        judul: "BHEY-AI v2.1 (Tanpa Login)",
+        ket: "Buat Gambar AI HD, Chat AI, Suara TTS & Stiker GIF",
         url: "https://vitvicstudio-creator.github.io/bhey-ai-demo/"
+      },
+      {
+        ikon: "🧩",
+        judul: "BHEY Color Line: Chaos (BARU!)",
+        ket: "Puzzle 6x6 dikejar timer, bom mundur & gangguan Si Usil 😈",
+        url: "https://vitvicstudio-creator.github.io/bhey-colorline/"
       },
       {
         ikon: "⚡",
@@ -161,7 +167,6 @@
       { ikon: "🍿", nama: "SnackVideo", url: "" }
     ];
 
-    // Render Proyek
     const proyekEl = document.getElementById("proyekList");
     proyekEl.innerHTML = PROYEK_BHEY.map(item => `
       <a class="link-card ${item.featured ? "featured" : ""}" href="${item.url}" target="_blank" rel="noopener">
@@ -174,7 +179,6 @@
       </a>
     `).join("");
 
-    // Render Sosmed yang sudah diisi URL-nya
     const sosmedAktif = SOSMED_PROMO.filter(s => s.url && s.url.trim() !== "");
     if (sosmedAktif.length > 0) {
       document.getElementById("sosmedSection").style.display = "block";
@@ -209,7 +213,6 @@
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   #bhey-promo-bar * { box-sizing: border-box; }
-  /* Efek kilau cahaya bergerak */
   #bhey-promo-bar::after {
     content: "";
     position: absolute;
@@ -306,6 +309,7 @@
 (() => {
   const SLIDES = [
     { match: 'bhey-ai-demo', icon: '🤖', title: 'BHEY-AI v2.1 (Gratis!)', desc: 'Bikin gambar Flux, Stiker GIF & Chat AI', url: 'https://vitvicstudio-creator.github.io/bhey-ai-demo/' },
+    { match: 'bhey-colorline', icon: '🧩', title: 'Color Line: Chaos (BARU!)', desc: 'Puzzle 6x6 vs Bom & Tuyul Usil 😈', url: 'https://vitvicstudio-creator.github.io/bhey-colorline/' },
     { match: 'bhey-snake', icon: '🐍', title: 'Cyber Snake Arcade', desc: 'Ular neon retro 20x20, seru & ringan!', url: 'https://vitvicstudio-creator.github.io/bhey-snake/' },
     { match: 'bhey-tap-arena', icon: '⚡', title: 'BHEY Tap Arena', desc: 'Adu cepat 15 detik vs Boss SayNo!', url: 'https://vitvicstudio-creator.github.io/bhey-tap-arena/' },
     { match: 'bhey-tap-chill', icon: '🫧', title: 'BHEY Tap & Chill', desc: 'Pecah gelembung santai + Mode Banjir Emas', url: 'https://vitvicstudio-creator.github.io/bhey-tap-chill/' },
@@ -321,7 +325,6 @@
   const elCta = document.getElementById('bhey-p-cta');
   const btnClose = document.getElementById('bhey-p-close');
 
-  // Filter otomatis biar tidak promosiin halaman yang sedang dibuka
   const curUrl = window.location.href;
   const list = SLIDES.filter(s => !curUrl.includes(s.match));
   const pool = list.length ? list : SLIDES;
@@ -343,14 +346,13 @@
   let timer = setInterval(() => {
     idx = (idx + 1) % pool.length;
     renderSlide(true);
-  }, 4500); // Ganti slide tiap 4.5 detik
+  }, 4500);
 
   btnClose.addEventListener('click', () => {
     clearInterval(timer);
     bar.classList.add('bhey-hidden');
   });
 
-  // Kontrol khusus untuk integrasi AdMob di PoinKita
   window.BheyBanner = {
     hide: () => bar.classList.add('bhey-hidden'),
     show: () => bar.classList.remove('bhey-hidden')
