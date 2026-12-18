@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BHEY Official Hub — AI, Mini Game & Web Studio</title>
-  <meta name="description" content="Semua proyek resmi BHEY: Bot Telegram AI, Aplikasi Gambar & Stiker GIF Gratis, Mini Game HTML5, dan Jasa Website UMKM." />
+  <title>BHEY Official Hub — Web Studio, Bot AI & Mini Game</title>
+  <meta name="description" content="Semua proyek resmi BHEY: Jasa Website UMKM tanpa biaya server, Bot Telegram AI, Aplikasi Gambar & Stiker GIF Gratis, dan Mini Game HTML5." />
   <style>
     :root {
       --bg: #0b0f19;
@@ -27,7 +27,6 @@
     }
     .wrap { max-width: 480px; margin: 0 auto; }
 
-    /* Profil Atas */
     .profile { text-align: center; margin-bottom: 26px; }
     .avatar {
       width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 12px;
@@ -40,13 +39,11 @@
     .profile h1 span { color: var(--gold-light); }
     .profile p { font-size: 0.88rem; color: var(--muted); margin-top: 5px; line-height: 1.5; }
 
-    /* Judul Seksi */
     .sec-label {
       font-size: 0.72rem; font-weight: 800; letter-spacing: 1.4px;
       color: var(--cyan); text-transform: uppercase; margin: 20px 0 10px 4px;
     }
 
-    /* Tombol Link Proyek */
     .link-list { display: flex; flex-direction: column; gap: 11px; }
     .link-card {
       display: flex; align-items: center; gap: 14px;
@@ -58,8 +55,8 @@
       transform: translateY(-2px); background: var(--card-hover); border-color: var(--gold);
     }
     .link-card.featured {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.08));
-      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(56, 189, 248, 0.08));
+      border-color: rgba(245, 158, 11, 0.6);
     }
     .ico {
       width: 42px; height: 42px; border-radius: 12px; flex: none;
@@ -70,7 +67,6 @@
     .info span { display: block; font-size: 0.78rem; color: var(--muted); }
     .arrow { color: var(--gold-light); font-weight: 800; font-size: 1.1rem; }
 
-    /* Grid Sosmed */
     .soc-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px;
     }
@@ -82,9 +78,7 @@
     }
     .soc-btn:hover { border-color: var(--cyan); background: var(--card-hover); }
 
-    footer {
-      text-align: center; margin-top: 30px; font-size: 0.76rem; color: #64748b;
-    }
+    footer { text-align: center; margin-top: 30px; font-size: 0.76rem; color: #64748b; }
   </style>
 </head>
 <body>
@@ -96,35 +90,54 @@
              onerror="this.style.display='none'; this.parentElement.textContent='🐝';" />
       </div>
       <h1><span>BHEY</span> Official Hub</h1>
-      <p>Semua Aplikasi AI Gratis, Mini Game & Layanan Web Studio dalam 1 Pintu</p>
+      <p>Jasa Website UMKM, Bot Telegram AI, Aplikasi AI Gratis &amp; Mini Game dalam 1 Pintu</p>
     </div>
 
-    <div class="sec-label">🚀 Proyek & Aplikasi BHEY</div>
+    <div class="sec-label">🚀 Layanan &amp; Aplikasi Utama</div>
     <div class="link-list" id="proyekList"></div>
+
+    <div class="sec-label">🎮 Arena Mini Game BHEY (0-Instal)</div>
+    <div class="link-list" id="gameList"></div>
 
     <div id="sosmedSection" style="display:none;">
       <div class="sec-label">📱 Ikuti Sosmed Promo Kami</div>
       <div class="soc-grid" id="sosmedGrid"></div>
     </div>
 
-    <footer>© 2026 BHEY Studio • Cepat, Ringan & Tanpa Login</footer>
+    <footer>© 2026 BHEY Studio • Cepat, Ringan &amp; Tanpa Login</footer>
   </div>
 
   <script>
-    // 1. DAFTAR PROYEK BHEY (Bebas tambah/ubah di sini kapan saja)
-    const PROYEK_BHEY = [
+    // 1. LAYANAN & APLIKASI UTAMA (Urutan: Web Studio -> Bot Telegram -> BHEY-AI)
+    const PROYEK_UTAMA = [
+      {
+        ikon: "💼",
+        judul: "BHEY Web Studio (Jasa Web & Bot)",
+        ket: "Bikin Website UMKM & Bot AI tanpa biaya server bulanan",
+        url: "https://vitvicstudio-creator.github.io/bhey-web-studio/",
+        featured: true
+      },
       {
         ikon: "✈️",
         judul: "Bot Telegram @BotNoSay_bot",
         ket: "Asisten AI 24/7, Info Live, BHEY-AI & Mini Game",
-        url: "https://t.me/BotNoSay_bot",
-        featured: true
+        url: "https://t.me/BotNoSay_bot"
       },
       {
         ikon: "🎨",
         judul: "BHEY-AI v2.1 (Tanpa Login)",
         ket: "Buat Gambar AI HD, Chat AI, Suara TTS & Stiker GIF",
         url: "https://vitvicstudio-creator.github.io/bhey-ai-demo/"
+      }
+    ];
+
+    // 2. DERETAN GAME (Siap dipindah ke halaman Arcade / tombol melayang nanti)
+    const DAFTAR_GAME = [
+      {
+        ikon: "🏎️",
+        judul: "BHEY Death Drive (BARU!)",
+        ket: "Balap maut 4 jalur, salip tipis isi Nitro & waspada mobil gila!",
+        url: "https://vitvicstudio-creator.github.io/bhey-death-drive/"
       },
       {
         ikon: "🧩",
@@ -134,13 +147,13 @@
       },
       {
         ikon: "⚡",
-        judul: "BHEY Tap Arena (Mini Game)",
+        judul: "BHEY Tap Arena",
         ket: "Adu cepat jari 15 detik lawan Boss SayNo & Duel 1 HP",
         url: "https://vitvicstudio-creator.github.io/bhey-tap-arena/"
       },
       {
         ikon: "🫧",
-        judul: "BHEY Tap & Chill (Mini Game)",
+        judul: "BHEY Tap & Chill",
         ket: "Pecah gelembung santai Mode Arcade 30 detik & Zen",
         url: "https://vitvicstudio-creator.github.io/bhey-tap-chill/"
       },
@@ -149,16 +162,10 @@
         judul: "BHEY Retro Snake (Cyber Arcade)",
         ket: "Game ular neon cyberpunk dengan Portal Shield & Nyawa ke-2",
         url: "https://vitvicstudio-creator.github.io/bhey-snake/"
-      },
-      {
-        ikon: "💼",
-        judul: "BHEY Web Studio (Jasa Web & Bot)",
-        ket: "Bikin Website UMKM & Bot AI tanpa biaya server bulanan",
-        url: "https://vitvicstudio-creator.github.io/bhey-web-studio/"
       }
     ];
 
-    // 2. DAFTAR SOSMED PROMO (Isi link akunmu di dalam tanda kutip "". Yang kosong otomatis disembunyikan!)
+    // 3. DAFTAR SOSMED PROMO (Isi link akunmu di dalam tanda kutip "")
     const SOSMED_PROMO = [
       { ikon: "🎵", nama: "TikTok", url: "" },
       { ikon: "📸", nama: "Instagram", url: "" },
@@ -167,8 +174,7 @@
       { ikon: "🍿", nama: "SnackVideo", url: "" }
     ];
 
-    const proyekEl = document.getElementById("proyekList");
-    proyekEl.innerHTML = PROYEK_BHEY.map(item => `
+    const renderCards = (arr) => arr.map(item => `
       <a class="link-card ${item.featured ? "featured" : ""}" href="${item.url}" target="_blank" rel="noopener">
         <div class="ico">${item.ikon}</div>
         <div class="info">
@@ -178,6 +184,9 @@
         <div class="arrow">↗</div>
       </a>
     `).join("");
+
+    document.getElementById("proyekList").innerHTML = renderCards(PROYEK_UTAMA);
+    document.getElementById("gameList").innerHTML = renderCards(DAFTAR_GAME);
 
     const sosmedAktif = SOSMED_PROMO.filter(s => s.url && s.url.trim() !== "");
     if (sosmedAktif.length > 0) {
@@ -193,109 +202,36 @@
   <!-- === MULAI BHEY SMART PROMO BANNER === -->
 <style>
   #bhey-promo-bar {
-    position: fixed;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: calc(100% - 20px);
-    max-width: 420px;
+    position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+    width: calc(100% - 20px); max-width: 420px;
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    border: 1.5px solid #f59e0b;
-    border-radius: 14px;
-    padding: 8px 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    z-index: 9990;
-    font-family: system-ui, -apple-system, sans-serif;
-    overflow: hidden;
+    border: 1.5px solid #f59e0b; border-radius: 14px; padding: 8px 10px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); z-index: 9990;
+    font-family: system-ui, -apple-system, sans-serif; overflow: hidden;
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   #bhey-promo-bar * { box-sizing: border-box; }
   #bhey-promo-bar::after {
-    content: "";
-    position: absolute;
-    top: 0; left: -120%;
-    width: 60%; height: 100%;
+    content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-    transform: skewX(-20deg);
-    animation: bheyShine 4.5s infinite;
-    pointer-events: none;
+    transform: skewX(-20deg); animation: bheyShine 4.5s infinite; pointer-events: none;
   }
-  @keyframes bheyShine {
-    0%, 65% { left: -120%; }
-    100% { left: 160%; }
-  }
+  @keyframes bheyShine { 0%, 65% { left: -120%; } 100% { left: 160%; } }
   #bhey-promo-bar.bhey-hidden { display: none !important; }
-  .bhey-p-icon {
-    font-size: 24px;
-    flex-shrink: 0;
-    animation: bheyBounce 2s infinite;
-  }
-  @keyframes bheyBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
-  }
-  .bhey-p-body {
-    flex: 1;
-    min-width: 0;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
+  .bhey-p-icon { font-size: 24px; flex-shrink: 0; animation: bheyBounce 2s infinite; }
+  @keyframes bheyBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  .bhey-p-body { flex: 1; min-width: 0; transition: opacity 0.25s ease, transform 0.25s ease; }
   .bhey-p-body.fade { opacity: 0; transform: translateY(4px); }
-  .bhey-p-tag {
-    display: inline-block;
-    font-size: 9px;
-    font-weight: 800;
-    background: #f59e0b;
-    color: #0f172a;
-    padding: 1px 5px;
-    border-radius: 4px;
-    letter-spacing: 0.4px;
-    margin-bottom: 2px;
-  }
-  .bhey-p-title {
-    color: #f8fafc;
-    font-size: 12px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .bhey-p-desc {
-    color: #cbd5e1;
-    font-size: 10.5px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .bhey-p-cta {
-    background: linear-gradient(135deg, #f59e0b, #fbbf24);
-    color: #0f172a;
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 6px 10px;
-    border-radius: 9px;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
-  }
-  .bhey-p-close {
-    background: rgba(255,255,255,0.12);
-    border: none;
-    color: #cbd5e1;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    font-size: 12px;
-    line-height: 1;
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
-  }
+  .bhey-p-tag { display: inline-block; font-size: 9px; font-weight: 800; background: #f59e0b; color: #0f172a; padding: 1px 5px; border-radius: 4px; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .bhey-p-title { color: #f8fafc; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bhey-p-desc { color: #cbd5e1; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bhey-p-cta { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; text-decoration: none; font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 9px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35); }
+  .bhey-p-close { background: rgba(255,255,255,0.12); border: none; color: #cbd5e1; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; line-height: 1; cursor: pointer; flex-shrink: 0; padding: 0; }
 </style>
 
 <div id="bhey-promo-bar" role="region" aria-label="Promo BHEY Studio">
-  <div id="bhey-p-icon" class="bhey-p-icon">🤖</div>
+  <div id="bhey-p-icon" class="bhey-p-icon">💼</div>
   <div id="bhey-p-body" class="bhey-p-body">
     <span class="bhey-p-tag">BHEY STUDIO</span>
     <div id="bhey-p-title" class="bhey-p-title">Memuat...</div>
@@ -308,13 +244,14 @@
 <script>
 (() => {
   const SLIDES = [
+    { match: 'bhey-web-studio', icon: '💼', title: 'Jasa Web BHEY Studio', desc: 'Website bisnis keren tanpa biaya server bulanan!', url: 'https://vitvicstudio-creator.github.io/bhey-web-studio/' },
+    { match: 'BotNoSay_bot', icon: '✈️', title: 'Bot Telegram @BotNoSay_bot', desc: 'Info cuaca, kurs, AI & mini game langsung!', url: 'https://t.me/BotNoSay_bot' },
     { match: 'bhey-ai-demo', icon: '🤖', title: 'BHEY-AI v2.1 (Gratis!)', desc: 'Bikin gambar Flux, Stiker GIF & Chat AI', url: 'https://vitvicstudio-creator.github.io/bhey-ai-demo/' },
+    { match: 'bhey-death-drive', icon: '🏎️', title: 'BHEY Death Drive (BARU!)', desc: 'Balap maut 4 jalur + Nitro & Mobil Gila!', url: 'https://vitvicstudio-creator.github.io/bhey-death-drive/' },
     { match: 'bhey-colorline', icon: '🧩', title: 'Color Line: Chaos (BARU!)', desc: 'Puzzle 6x6 vs Bom & Tuyul Usil 😈', url: 'https://vitvicstudio-creator.github.io/bhey-colorline/' },
     { match: 'bhey-snake', icon: '🐍', title: 'Cyber Snake Arcade', desc: 'Ular neon retro 20x20, seru & ringan!', url: 'https://vitvicstudio-creator.github.io/bhey-snake/' },
     { match: 'bhey-tap-arena', icon: '⚡', title: 'BHEY Tap Arena', desc: 'Adu cepat 15 detik vs Boss SayNo!', url: 'https://vitvicstudio-creator.github.io/bhey-tap-arena/' },
-    { match: 'bhey-tap-chill', icon: '🫧', title: 'BHEY Tap & Chill', desc: 'Pecah gelembung santai + Mode Banjir Emas', url: 'https://vitvicstudio-creator.github.io/bhey-tap-chill/' },
-    { match: 'bhey-web-studio', icon: '💻', title: 'Jasa Web BHEY Studio', desc: 'Website bisnis keren tanpa biaya server bulanan!', url: 'https://vitvicstudio-creator.github.io/bhey-web-studio/' },
-    { match: 'BotNoSay_bot', icon: '✈️', title: 'Bot Telegram @BotNoSay_bot', desc: 'Info cuaca, kurs, AI & mini game langsung!', url: 'https://t.me/BotNoSay_bot' }
+    { match: 'bhey-tap-chill', icon: '🫧', title: 'BHEY Tap & Chill', desc: 'Pecah gelembung santai + Mode Banjir Emas', url: 'https://vitvicstudio-creator.github.io/bhey-tap-chill/' }
   ];
 
   const bar = document.getElementById('bhey-promo-bar');
